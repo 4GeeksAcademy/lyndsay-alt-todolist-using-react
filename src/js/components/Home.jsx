@@ -1,26 +1,45 @@
-import React from "react";
+import React, { useState } from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
 
-//create your first component
+
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	const [inputValue, setInputValue] = useState("");
+	const [toDoList, setToDoList] = useState([]);
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	const addTask = (e) => {
+		e.preventDefault();
+		const value = inputValue.trim();
+		if (!value) return;
+		setToDoList((prev) => [...prev, value]);
+		setInputValue("");
+	};
+
+	const removeTask = (index) => {
+		setToDoList((prev) => prev.filter((_, i) => i !== index));
+	};
+
+	return (
+		<div className="container">
+			<h1>My To-Do List</h1>
+
+			<form onSubmit={addTask}>
+				<input
+					type="text"
+					placeholder="Add a new task..."
+					value={inputValue}
+					onChange={(e) => setInputValue(e.target.value)}
+				/>
+			</form>
+
+			<ul>
+				{toDoList.map((item, index) => (
+					<li key={index}>
+						{item} <i className="fa-solid fa-trash-can" onClick={() => removeTask(index)}></i>
+					</li>
+				))}
+			</ul>
+
+			<div>{toDoList.length} Tasks</div>
 		</div>
 	);
 };
